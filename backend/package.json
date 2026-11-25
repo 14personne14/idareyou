@@ -2,19 +2,24 @@
   "name": "idareyou",
   "version": "1.0.0",
   "description": "Multiplayer game for parties with friends or family",
-  "homepage": "https://github.com/14personne14/idareyou#readme",
-  "bugs": {
-    "url": "https://github.com/14personne14/idareyou/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/14personne14/idareyou.git"
   },
   "license": "MIT",
   "author": "personne14 & BernardoJBueno",
-  "type": "commonjs",
+  "type": "module",
   "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1"
   }
 }
