@@ -55,46 +55,46 @@ CREATE TABLE
 
 -- Insert test users with bcrypt hashed passwords
 INSERT INTO
-    users (username, password_hash, active, admin)
+    users (username, password_hash, is_active, is_admin)
 VALUES
     (
-        'Eloi',
+        'Jean',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         TRUE
     ),
     (
-        'Mathis',
+        'Michel',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         FALSE
     ),
     (
-        'Flora',
+        'Pouloute',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         FALSE
     ),
     (
-        'Julien',
+        'Pierre',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         FALSE
     ),
     (
-        'Maxine',
+        'Claude',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         FALSE
     ),
     (
-        'Alexis',
+        'Rene',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         FALSE
     ),
     (
-        'Emma',
+        'Ilana',
         '$2a$12$0Bk0GhHFwdbXaFCK8eQ5DOkCyNI3nLP0FVEceZiGcHWziBaXnaGkK',
         TRUE,
         FALSE
