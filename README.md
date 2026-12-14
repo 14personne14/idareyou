@@ -1,12 +1,12 @@
 # IDU (I Dare You)
 
-Multiplayer game for parties with friends or family
+Multiplayer game for parties with friends or family !
 
 ## Team
 
-`@personne14` : Do nothing
+`@personne14` : Mainly backend
 
-`@BernardoJBueno` : Do all
+`@BernardoJBueno` : Mainly frontend
 
 ## 🚀 Installation
 
@@ -14,10 +14,9 @@ Multiplayer game for parties with friends or family
 git clone https://github.com/14personne14/idareyou
 cd idareyou
 cp .env.example .env
+nano .env # Update at least JWT_SECRET
 docker compose up --build
 ```
-
-You should change the .env file
 
 ## 🛠️ Technologies
 
@@ -32,5 +31,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Use of Artificial Intelligence
 
-Artificial intelligence has sometimes been used for certain parts of the code to speed up development.
+Artificial intelligence has often been used for some parts of the code to speed up development.
 All generated code has been fully verified by us.
