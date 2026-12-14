@@ -25,7 +25,7 @@ export const authenticate = (req, res, next) => {
  * Requires an authenticated admin. Must be used after `authenticate`.
  */
 export const requireAdmin = (req, res, next) => {
-    if (!req.user?.admin) {
+    if (!req.user?.is_admin) {
         return next(new HttpError(403, 'Admin access required'));
     }
     next();

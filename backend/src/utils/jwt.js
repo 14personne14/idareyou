@@ -9,7 +9,7 @@ export const signAccessToken = (user) =>
         {
             id: user.id,
             username: user.username,
-            admin: !!user.admin,
+            is_admin: !!user.is_admin,
         },
         env.jwt.secret,
         { algorithm: ALGORITHM, expiresIn: env.jwt.expiresIn }

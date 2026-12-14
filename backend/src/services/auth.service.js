@@ -17,9 +17,13 @@ export const login = async (username, password) => {
         throw new HttpError(401, 'Incorrect username or password');
     }
 
+    if (!user.is_active) {
+        throw new HttpError(403, 'Account disabled');
+    }
+
     return {
         token: signAccessToken(user),
-        user: { id: user.id, username: user.username, admin: user.admin },
+        user: { id: user.id, username: user.username, is_admin: user.is_admin },
     };
 };
 
@@ -28,6 +32,9 @@ export const getCurrentUser = async (userId) => {
 
     if (!user) {
         throw new HttpError(404, 'User not found');
+    }
+    if (!user.is_active) {
+        throw new HttpError(403, 'Account disabled');
     }
 
     return user;
