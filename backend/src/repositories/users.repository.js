@@ -1,4 +1,4 @@
-import { pool } from '../db/pool.js';
+import { GAME_STATE_LOCK_ID, pool } from '../db/pool.js';
 
 const PUBLIC_COLUMNS = 'id, username, is_active, is_admin, created_at';
 
@@ -22,9 +22,36 @@ export const findAll = async () => {
 };
 
 export const updateActiveStatus = async (id, isActive) => {
-    const { rows } = await pool.query(
-        `UPDATE users SET is_active = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
-        [id, isActive]
-    );
-    return rows[0] ?? null;
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+        await client.query('SELECT pg_advisory_xact_lock($1)', [GAME_STATE_LOCK_ID]);
+
+        const { rows } = await client.query(
+            `UPDATE users SET is_active = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+            [id, isActive]
+        );
+        const user = rows[0] ?? null;
+
+        if (user?.is_active) {
+            await client.query(
+                `INSERT INTO user_draw_queue (user_id, position)
+                 SELECT $1, COALESCE(MAX(position), 0) + 1
+                 FROM user_draw_queue
+                 ON CONFLICT (user_id) DO NOTHING`,
+                [id]
+            );
+        } else if (user) {
+            await client.query('DELETE FROM user_draw_queue WHERE user_id = $1', [id]);
+        }
+
+        await client.query('COMMIT');
+        return user;
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
 };

@@ -11,9 +11,17 @@ const REQUIRED_VARS = [
     'JWT_SECRET',
 ];
 
+const CHALLENGE_DRAW_MODES = ['random', 'cycle'];
+const challengeDrawMode = process.env.CHALLENGE_DRAW_MODE || 'random';
+
 const missing = REQUIRED_VARS.filter((name) => !process.env[name]);
 if (missing.length > 0) {
     console.error(`❌ Missing environment variables: ${missing.join(', ')}`);
+    process.exit(1);
+}
+
+if (!CHALLENGE_DRAW_MODES.includes(challengeDrawMode)) {
+    console.error(`❌ CHALLENGE_DRAW_MODE must be one of: ${CHALLENGE_DRAW_MODES.join(', ')}`);
     process.exit(1);
 }
 
@@ -26,6 +34,7 @@ export const env = {
     port: Number(process.env.PORT) || 5000,
     frontendUrl: process.env.FRONTEND_URL,
     corsAllowedOrigins: process.env.CORS_ALLOWED_ORIGINS,
+    challengeDrawMode,
     postgres: {
         user: process.env.POSTGRES_USER,
         host: process.env.POSTGRES_HOST,
