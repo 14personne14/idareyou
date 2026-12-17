@@ -1,0 +1,5 @@
+/* Espaçamento da página / Espacement de la page */
+.page {
+  padding: 2rem 1.5rem;
+  text-align: left;
+}

@@ -1,0 +1,66 @@
+/* Barra do topo: logo à esquerda, links no meio, conta à direita */
+/* Barre du haut : logo à gauche, liens au milieu, compte à droite */
+.barre {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--accent), #ff4d8d);
+  background-clip: text;
+  color: transparent;
+}
+
+.liens {
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.lien {
+  color: var(--text);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.lien:hover {
+  color: var(--text-h);
+}
+
+/* Página atual / Page actuelle */
+.actif {
+  color: var(--text-h);
+  border-bottom-color: var(--accent);
+}
+
+.compte {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nom {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+/* Em telas pequenas, quebra em duas linhas */
+/* Sur petits écrans, passe sur deux lignes */
+@media (max-width: 600px) {
+  .barre {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .liens {
+    order: 3;
+    flex-basis: 100%;
+  }
+}

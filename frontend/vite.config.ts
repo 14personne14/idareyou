@@ -33,6 +33,12 @@ export default defineConfig(({ mode }) => {
 			host: env.HOST || '0.0.0.0',
 			port: 3000,
 			allowedHosts: getAllowedHosts(),
+			// Verifica os arquivos de tempos em tempos: no Docker com Windows, o Vite não recebe o aviso de "arquivo salvo"
+			// Vérifie les fichiers régulièrement : avec Docker sous Windows, Vite ne reçoit pas l'avis « fichier enregistré »
+			watch: {
+				usePolling: true,
+				interval: 300,
+			},
 			// Disable HMR when served from a remote domain to prevent
 			// the browser attempting ws to localhost:3000 on production.
 			hmr: isRemoteFrontend || process.env.NODE_ENV === 'production' ? false : {

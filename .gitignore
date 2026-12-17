@@ -69,3 +69,6 @@ secrets/
 
 # Specific to this project
 *.REST
+
+# Personal AI assistant rules (local only)
+CLAUDE.md

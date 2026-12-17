@@ -1,0 +1,27 @@
+/* Conteúdo centralizado / Contenu centré */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* Título com degradê / Titre en dégradé */
+.titre {
+  margin: 0;
+  /* Tamanho que se adapta à tela: mínimo 3rem, máximo 5.5rem */
+  /* Taille qui s'adapte à l'écran : minimum 3rem, maximum 5.5rem */
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), #ff4d8d);
+  background-clip: text;
+  color: transparent;
+}
+
+.texte {
+  margin-bottom: 1rem;
+}

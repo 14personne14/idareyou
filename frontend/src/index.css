@@ -45,17 +45,14 @@
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
 }
 
+/* Ocupa a tela toda, em coluna: menu em cima, página embaixo */
+/* Occupe tout l'écran, en colonne : menu en haut, page en dessous */
 #root {
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -73,8 +70,11 @@ h2 {
   color: var(--text-h);
 }
 
+/* line-height: sem isso, o título herda uma altura de linha de 26px e fica cortado */
+/* line-height : sans ça, le titre hérite d'une hauteur de ligne de 26px et il est coupé */
 h1 {
   font-size: 56px;
+  line-height: 1.15;
   letter-spacing: -1.68px;
   margin: 32px 0;
   @media (max-width: 1024px) {
@@ -93,19 +93,4 @@ h2 {
 }
 p {
   margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

@@ -1,39 +1,64 @@
-/* Centraliza o conteúdo / Centre le contenu */
-main {
-  max-width: 640px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  text-align: left;
-}
-
-/* Campos um embaixo do outro / Champs les uns sous les autres */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: 1.5rem 0;
-}
-
+/* Campos de texto / Champs de texte */
 input {
-  padding: 0.4rem 0.6rem;
+  padding: 0.6rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--bg);
   color: var(--text-h);
   font: inherit;
 }
 
+/* Borda colorida quando o campo está selecionado / Bordure colorée quand le champ est sélectionné */
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
 button {
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--bg);
   color: var(--text-h);
   font: inherit;
   cursor: pointer;
 }
 
+button:hover {
+  border-color: var(--accent-border);
+}
+
+/* Botão principal com degradê (serve para <button> e <Link>) */
+/* Bouton principal en dégradé (sert pour <button> et <Link>) */
+.bouton-principal {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--accent), #ff4d8d);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.1s;
+}
+
+.bouton-principal:hover {
+  transform: translateY(-1px);
+}
+
+.bouton-principal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
 /* Mensagem de erro em vermelho / Message d'erreur en rouge */
 .erreur {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(211, 47, 47, 0.1);
   color: #d32f2f;
+  font-size: 0.9rem;
 }
